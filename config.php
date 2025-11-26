@@ -10,6 +10,16 @@
  *    - false: 兼容性好，仅检查扩展名（推荐用于开发环境）
  */
 
+// 修复 PHP-CGI 环境变量大小写问题（为了兼容我用C#开发的HTTP Server程序）
+if (!empty($_SERVER)) {
+    foreach ($_SERVER as $key => $value) {
+        $upperKey = strtoupper($key);
+        if ($key !== $upperKey && !isset($_SERVER[$upperKey])) {
+            $_SERVER[$upperKey] = $value;
+        }
+    }
+}
+
 // 定义允许访问的根目录（项目根目录）
 define('ALLOWED_ROOT', realpath(__DIR__));
 
